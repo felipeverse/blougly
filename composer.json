@@ -36,8 +36,8 @@
     },
     "scripts": {
         "coverage": "pest --coverage-html coverage/",
-        "serve": "php -S 0.0.0.0:8081 -t public ./bin/serve.php",
-        "build": "php ./bin/console.php",
+        "serve": "php -S 0.0.0.0:8081 -t website/public ./bin/serve.php",
+        "build": "php ./bin/console.php --source=website/source --output=website/public",
         "test": "vendor/bin/pest"
     },
     "require-dev": {

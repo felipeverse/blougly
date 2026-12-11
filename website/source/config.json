@@ -1,0 +1,8 @@
+{
+    "name": "Blougly",
+    "description": "An ugly static site generator that gets out of your way.",
+    "languages": ["en-US"],
+    "base_url": "/blougly",
+    "github": "https://github.com/felipeverse/blougly",
+    "packagist": "https://packagist.org/packages/felipeverse/blougly"
+}

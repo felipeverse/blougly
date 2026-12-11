@@ -1,0 +1,57 @@
+[
+    {
+        "title": "Markdown content with front matter",
+        "text": "Files under contents/ become pages. Front matter drives title, date, template, slug and tags.",
+        "demo": "blog/2026/hello-ugly-world.html"
+    },
+    {
+        "title": "Three date formats",
+        "text": "published accepts unix timestamps, Y-m-d dates and ATOM strings. Dated posts land under a year directory.",
+        "demo": "blog/2026/dates-in-front-matter.html"
+    },
+    {
+        "title": "Undated pages",
+        "text": "No published key, no year in the path, and the page stays out of the dated feed. The blog listing still shows it.",
+        "demo": "blog/quick-note.html"
+    },
+    {
+        "title": "Drafts",
+        "text": "draft: true keeps a post out of the build without deleting it. There is one in the repository right now, which is why this entry links to the source instead of a page.",
+        "demo": "https://github.com/felipeverse/blougly/blob/main/website/source/contents/blog/draft-post.md"
+    },
+    {
+        "title": "Explicit slugs",
+        "text": "The slug key overrides the slugified title when you want a shorter URL. The dates post above is one.",
+        "demo": "blog/2026/dates-in-front-matter.html"
+    },
+    {
+        "title": "Grouped content",
+        "text": "Subdirectories under contents/ become path segments. blog/ and devlog/ are two groups living side by side, each with its own listing page.",
+        "demo": "devlog.html"
+    },
+    {
+        "title": "Tags",
+        "text": "Tag pages are plain Blade files calling tagged() on the collection. No magic routing, no configuration: one handcrafted page per tag.",
+        "demo": "tags/php.html"
+    },
+    {
+        "title": "Data sets",
+        "text": "JSON under data/ is published verbatim and handed to every template as data. This very page is rendered from a list in features.json.",
+        "demo": "data/features.json"
+    },
+    {
+        "title": "Assets, verbatim",
+        "text": "Anything under assets/ is copied byte for byte. The stylesheet of this site is one such file, including its refusal to be pretty.",
+        "demo": "assets/style.css"
+    },
+    {
+        "title": "Site pages in Blade",
+        "text": "Files under site/ render as themselves, with the full context available. Landing, features, blog, devlog and tag pages are all site pages.",
+        "demo": "blog.html"
+    },
+    {
+        "title": "Site config",
+        "text": "config.json is exposed to every template as site. Name, tagline, repository links, and the base_url that keeps internal links alive under a subpath.",
+        "demo": "index.html"
+    }
+]

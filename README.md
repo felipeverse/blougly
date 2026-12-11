@@ -85,9 +85,11 @@ The `--source` and `--output` options are composition config, not build input. `
 
 ## Development
 
+This repository eats its own cooking: the project site lives in `website/source` and builds to `website/public` (gitignored). The `Site` workflow deploys it on every push to main.
+
 ```bash
-make build         # build the site inside the container
-make serve         # serve the site at http://localhost:8080 (PORT= to change it)
+make build         # build the project site inside the container
+make serve         # serve it at http://localhost:8080 (PORT= to change it)
 make clean         # remove the generated output
 make help          # list every target
 ```
@@ -95,7 +97,7 @@ make help          # list every target
 Without Docker:
 
 ```bash
-php bin/console.php
+php bin/console.php --source=website/source --output=website/public
 vendor/bin/pest    # test suite
 ```
 
