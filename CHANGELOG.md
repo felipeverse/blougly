@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/felipeverse/blougly/compare/v0.1.2...v0.2.0) (2026-12-14)
+
+
+### Features
+
+* **site:** add project website with full-feature showcase ([#20](https://github.com/felipeverse/blougly/issues/20)) ([717332e](https://github.com/felipeverse/blougly/commit/717332e50a0d6d4ea085fb1a4ec8436e4c692dd4))
+
 ## [0.1.2](https://github.com/felipeverse/blougly/compare/v0.1.1...v0.1.2) (2026-11-23)
 
 
