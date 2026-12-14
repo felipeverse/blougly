@@ -6,11 +6,11 @@ PORT ?= 8080
 help: ## List the available targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
 
-build: ## Build the site inside the container
+build: ## Build the project site inside the container
 	docker compose run --rm blougly
 
-clean: ## Remove the generated public/ output
-	rm -rf public/*
+clean: ## Remove the generated site output
+	rm -rf website/public
 
 docker-build: ## Rebuild the container image
 	docker compose build
@@ -21,8 +21,8 @@ test: ## Run the test suite (installs dev dependencies first)
 test-regenerate-expected: ## Regenerate the golden master expected tree
 	docker compose run --rm -e UPDATE_EXPECTED=1 blougly vendor/bin/pest tests/Integration
 
-serve: ## Serve the site locally
-	docker compose run --rm -p $(PORT):$(PORT) blougly php -S 0.0.0.0:$(PORT) -t /blougly/public /blougly/bin/serve.php
+serve: ## Serve the project site locally, under its production path
+	docker compose run --rm -p $(PORT):$(PORT) blougly php bin/preview.php --source=website/source --output=website/public --port=$(PORT)
 
 check-owner: ## Check for files owned by another user, e.g. root
 	@if [ "$$(id -u)" = 0 ]; then \
