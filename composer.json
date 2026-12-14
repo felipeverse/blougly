@@ -36,14 +36,15 @@
     },
     "scripts": {
         "coverage": "pest --coverage-html coverage/",
-        "serve": "php -S 0.0.0.0:8081 -t public ./bin/serve.php",
-        "build": "php ./bin/console.php",
+        "serve": "php bin/preview.php --source=website/source --output=website/public --port=8081",
+        "build": "php ./bin/console.php --source=website/source --output=website/public",
         "test": "vendor/bin/pest"
     },
     "require-dev": {
         "pestphp/pest": "^4.7"
     },
     "bin": [
-        "bin/console.php"
+        "bin/console.php",
+        "bin/preview.php"
     ]
 }

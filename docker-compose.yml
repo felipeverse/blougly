@@ -10,7 +10,7 @@ services:
         volumes:
             - .:/blougly
         working_dir: /blougly
-        command: php bin/console.php
+        command: php bin/console.php --source=website/source --output=website/public
         container_name: blougly
         environment:
             XDEBUG_CONFIG: "client_host=host.docker.internal client_port=9003"

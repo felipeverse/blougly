@@ -2,8 +2,7 @@ vendor/
 coverage/
 pest_debug.log
 pest_err.log
-/source/
-/public/
+/website/public/
 /docs/
 .DS_Store
 .vscode/

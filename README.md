@@ -28,13 +28,13 @@ docker compose run --rm blougly
 
 ## Usage
 
-From a clone, as a contributor:
+From a clone, as a contributor building this repository's own site:
 
 ```bash
-php bin/console.php
+php bin/console.php --source=website/source --output=website/public
 ```
 
-Installed as a dependency, as a site owner:
+Installed as a dependency, as a site owner building your own site with the default paths:
 
 ```bash
 vendor/bin/console.php
@@ -48,6 +48,8 @@ Both accept the same options:
 | `--output` | `./public` | Output directory to write |
 
 Both `--source=x` and `--source x` are accepted. Defaults resolve against the current working directory. The output directory is deleted and recreated on every build, so never point `--output` at a directory you care about. A missing source directory is reported as an error and exits with status 1.
+
+Links are emitted through the `base_url` of `config.json`, so a site built for a subpath only works when served from that subpath — locally as well as in production. `vendor/bin/preview.php --source=source --output=public` serves a build under its production mount and prints the URL where it actually lives; the preview root redirects to the mount, so every link you see works. Under the hood it mounts the output through a symlink named after your `base_url` — the same layout works with any static server if you would rather serve it yourself.
 
 ## Source types
 
@@ -85,9 +87,11 @@ The `--source` and `--output` options are composition config, not build input. `
 
 ## Development
 
+This repository eats its own cooking: the project site lives in `website/source` and builds to `website/public` (gitignored). The `Site` workflow deploys it on every push to main.
+
 ```bash
-make build         # build the site inside the container
-make serve         # serve the site at http://localhost:8080 (PORT= to change it)
+make build         # build the project site inside the container
+make serve         # serve it at http://localhost:8080, under its production path
 make clean         # remove the generated output
 make help          # list every target
 ```
@@ -95,7 +99,8 @@ make help          # list every target
 Without Docker:
 
 ```bash
-php bin/console.php
+php bin/console.php --source=website/source --output=website/public
+composer serve     # preview at :8081, under /blougly/
 vendor/bin/pest    # test suite
 ```
 
