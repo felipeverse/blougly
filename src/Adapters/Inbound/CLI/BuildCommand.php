@@ -6,7 +6,9 @@ use Blougly\Ports\Inbound\SiteBuilder;
 
 final class BuildCommand
 {
-    public function __construct(private readonly SiteBuilder $siteBuilder) {}
+    public function __construct(private readonly SiteBuilder $siteBuilder)
+    {
+    }
 
     public function execute(): int
     {

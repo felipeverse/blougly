@@ -11,7 +11,8 @@ final class DataSet
         private readonly SourceLocation $sourceLocation,
         private readonly OutputPath $outputPath,
         private readonly array $values,
-    ) {}
+    ) {
+    }
 
     public function get(string $key, mixed $default = null): mixed
     {

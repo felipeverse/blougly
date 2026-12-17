@@ -4,7 +4,6 @@ namespace Blougly\Adapters\Outbound\FileSystem;
 
 use Blougly\Ports\Outbound\FileSystem;
 
-
 final class LocalFileSystem implements FileSystem
 {
     public function read(string $path): string
@@ -44,7 +43,7 @@ final class LocalFileSystem implements FileSystem
         }
 
         $items = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($path, \RecursiveDirectoryIterator::SKIP_DOTS,),
+            new \RecursiveDirectoryIterator($path, \RecursiveDirectoryIterator::SKIP_DOTS, ),
             \RecursiveIteratorIterator::CHILD_FIRST
         );
 

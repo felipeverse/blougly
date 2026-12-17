@@ -9,7 +9,8 @@ final class DataCollection implements \Countable, \IteratorAggregate, \ArrayAcce
     public function __construct(
         /** @param array<string, DataSet> $entries */
         private readonly array $entries
-    ) {}
+    ) {
+    }
 
     public function count(): int
     {

@@ -10,5 +10,6 @@ final class ParsedContent
         public readonly Metadata $metadata,
         public readonly string $rawBody,
         public readonly string $htmlBody,
-    ) {}
+    ) {
+    }
 }

@@ -10,7 +10,8 @@ final class Asset
     public function __construct(
         private readonly SourceLocation $sourceLocation,
         private readonly OutputPath $outputPath,
-    ) {}
+    ) {
+    }
 
     public function sourceLocation(): SourceLocation
     {

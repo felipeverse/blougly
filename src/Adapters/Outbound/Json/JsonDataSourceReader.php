@@ -15,7 +15,8 @@ final class JsonDataSourceReader implements DataSourceReader
     public function __construct(
         private readonly FileSystem $fileSystem,
         private readonly JsonParser $jsonParser,
-    ) {}
+    ) {
+    }
 
     public function readAll(string $dir): iterable
     {

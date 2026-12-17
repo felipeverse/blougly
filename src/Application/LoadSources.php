@@ -19,7 +19,8 @@ final class LoadSources
         private readonly DataSourceReader $dataSourceReader,
         private readonly AssetSourceReader $assetSourceReader,
         private readonly SitePageSourceReader $sitePageSourceReader,
-    ) {}
+    ) {
+    }
 
     public function execute(): LoadedSources
     {

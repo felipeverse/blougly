@@ -12,7 +12,8 @@ final class LocalAssetPublisher implements AssetPublisher
     public function __construct(
         private readonly FileSystem $fs,
         private readonly BuildPaths $buildPaths,
-    ) {}
+    ) {
+    }
 
     public function publish(Asset $asset): void
     {

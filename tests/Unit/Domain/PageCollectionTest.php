@@ -29,7 +29,7 @@ function content(string $path, array $metadata = []): ContentPage
 function pathsOf(PageCollection $collection): array
 {
     return array_map(
-        fn($page) => $page->sourceLocation()->relativePath,
+        fn ($page) => $page->sourceLocation()->relativePath,
         array_values($collection->all()),
     );
 }

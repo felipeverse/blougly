@@ -11,7 +11,9 @@ use Blougly\Ports\Outbound\SitePageSourceReader;
 
 final class BladeSitePageSourceReader implements SitePageSourceReader
 {
-    public function __construct(private readonly FileSystem $fileSystem) {}
+    public function __construct(private readonly FileSystem $fileSystem)
+    {
+    }
 
     public function readAll(string $dir): iterable
     {

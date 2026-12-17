@@ -4,7 +4,9 @@ namespace Blougly\Domain\ValueObjects;
 
 final class Metadata
 {
-    private function __construct(private array $metadata) {}
+    private function __construct(private array $metadata)
+    {
+    }
 
     public static function fromArray(array $metadata): self
     {

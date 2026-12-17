@@ -4,7 +4,9 @@ namespace Blougly\Domain\ValueObjects;
 
 final class SiteConfig
 {
-    private function __construct(private readonly array $values) {}
+    private function __construct(private readonly array $values)
+    {
+    }
 
     public static function fromArray(array $values): self
     {

@@ -11,7 +11,9 @@ use Blougly\Ports\Outbound\FileSystem;
 
 final class LocalAssetSourceReader implements AssetSourceReader
 {
-    public function __construct(private readonly FileSystem $fileSystem) {}
+    public function __construct(private readonly FileSystem $fileSystem)
+    {
+    }
 
     public function readAll(string $dir): iterable
     {

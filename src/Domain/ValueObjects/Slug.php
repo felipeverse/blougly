@@ -28,7 +28,8 @@ final class Slug implements Stringable
 
     private function __construct(
         public readonly string $value
-    ) {}
+    ) {
+    }
 
     public static function fromText(string $input): self
     {

@@ -18,5 +18,6 @@ final class LoadedSources
         public readonly array $assets,
         /** @var SitePage[] $sitePages */
         public readonly array $sitePages,
-    ) {}
+    ) {
+    }
 }

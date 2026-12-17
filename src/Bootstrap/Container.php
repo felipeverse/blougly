@@ -40,7 +40,7 @@ final class Container
     {
         $builder = new ContainerBuilder();
         $builder->addDefinitions([
-            BuildPaths::class => \DI\factory(fn() => $buildPaths),
+            BuildPaths::class => \DI\factory(fn () => $buildPaths),
             TemplateRenderer::class => \DI\factory(function (BuildPaths $buildPaths): TemplateRenderer {
                 return new BladeViewRenderer($buildPaths->viewsDir(), $buildPaths->siteDir());
             }),

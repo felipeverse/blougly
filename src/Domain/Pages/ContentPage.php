@@ -2,7 +2,7 @@
 
 namespace Blougly\Domain\Pages;
 
-use \DateTimeImmutable;
+use DateTimeImmutable;
 use Blougly\Domain\Contents\ParsedContent;
 use Blougly\Domain\Pages\Contracts\Draftable;
 use Blougly\Domain\Pages\Contracts\HasPublicationDate;
@@ -26,7 +26,8 @@ final class ContentPage implements Page, HasPublicationDate, Draftable, Taggable
         private readonly ?DateTimeImmutable $createdAt,
         private readonly ?DateTimeImmutable $updatedAt,
         private readonly ?DateTimeImmutable $publishedAt,
-    ) {}
+    ) {
+    }
 
     public static function fromParsed(
         SourceLocation $sourceLocation,
@@ -122,7 +123,7 @@ final class ContentPage implements Page, HasPublicationDate, Draftable, Taggable
         return implode('/', $segments);
     }
 
-    private static function resolveDraft(Metadata $metadata, SourceLocation $sourceLocation,): bool
+    private static function resolveDraft(Metadata $metadata, SourceLocation $sourceLocation): bool
     {
         if (!$metadata->has('draft')) {
             return false;
