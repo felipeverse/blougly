@@ -13,7 +13,8 @@ final class PageCollection implements \Countable, \IteratorAggregate, \ArrayAcce
     public function __construct(
         /** @param Page[] $pages */
         private readonly array $pages,
-    ) {}
+    ) {
+    }
 
     public function __get(string $group): self
     {
@@ -64,14 +65,14 @@ final class PageCollection implements \Countable, \IteratorAggregate, \ArrayAcce
     {
         $withDates = array_filter(
             $this->pages,
-            fn(Page $item) => $item instanceof HasPublicationDate && $item->publishedAt() !== null
+            fn (Page $item) => $item instanceof HasPublicationDate && $item->publishedAt() !== null
         );
 
         $withoutDrafts = (new self(array_values($withDates)))->withoutDrafts()->all();
 
         usort(
             $withoutDrafts,
-            fn($a, $b) => $b->publishedAt() <=> $a->publishedAt()
+            fn ($a, $b) => $b->publishedAt() <=> $a->publishedAt()
         );
 
         return new self(array_slice($withoutDrafts, 0, $count));
@@ -81,7 +82,7 @@ final class PageCollection implements \Countable, \IteratorAggregate, \ArrayAcce
     {
         $filtered = array_filter(
             $this->pages,
-            fn(Page $item) => $item instanceof Taggable && $item->hasTag($tag)
+            fn (Page $item) => $item instanceof Taggable && $item->hasTag($tag)
         );
 
         return new self(array_values($filtered));
@@ -91,7 +92,7 @@ final class PageCollection implements \Countable, \IteratorAggregate, \ArrayAcce
     {
         return new self(array_values(array_filter(
             $this->pages,
-            fn(Page $item) => str_starts_with($item->sourceLocation()->relativePath, "{$name}/")
+            fn (Page $item) => str_starts_with($item->sourceLocation()->relativePath, "{$name}/")
         )));
     }
 
@@ -99,7 +100,7 @@ final class PageCollection implements \Countable, \IteratorAggregate, \ArrayAcce
     {
         $filtered = array_filter(
             $this->pages,
-            fn(Page $item) => !($item instanceof Draftable) || !$item->isDraft()
+            fn (Page $item) => !($item instanceof Draftable) || !$item->isDraft()
         );
 
         return new self(array_values($filtered));

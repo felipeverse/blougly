@@ -11,7 +11,8 @@ final class SitePage implements Page
     public function __construct(
         private readonly SourceLocation $sourceLocation,
         private readonly OutputPath $outputPath,
-    ) {}
+    ) {
+    }
 
     public function sourceLocation(): SourceLocation
     {

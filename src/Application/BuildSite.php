@@ -2,9 +2,6 @@
 
 namespace Blougly\Application;
 
-use Blougly\Application\BuildPaths;
-use Blougly\Application\LoadSources;
-use Blougly\Application\PageRenderer;
 use Blougly\Ports\Inbound\BuildResult;
 use Blougly\Ports\Inbound\SiteBuilder;
 use Blougly\Ports\Outbound\AssetPublisher;
@@ -20,7 +17,8 @@ final class BuildSite implements SiteBuilder
         private readonly AssetPublisher $assetPublisher,
         private readonly DataPublisher $dataPublisher,
         private readonly PageRenderer $pageRenderer,
-    ) {}
+    ) {
+    }
 
     public function build(): BuildResult
     {

@@ -17,7 +17,8 @@ final class MarkdownContentSourceReader implements ContentSourceReader
         private readonly FileSystem $fileSystem,
         private readonly FrontMatterExtractor $frontMatterExtractor,
         private readonly MarkdownConverter $markdownConverter
-    ) {}
+    ) {
+    }
 
     public function readAll(string $dir): iterable
     {

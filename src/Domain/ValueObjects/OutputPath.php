@@ -6,7 +6,8 @@ final class OutputPath
 {
     private function __construct(
         public readonly string $relativePath
-    ) {}
+    ) {
+    }
 
     public static function fromRelativePath(string $path): self
     {

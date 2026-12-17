@@ -7,7 +7,8 @@ final class SourceLocation
     private function __construct(
         public readonly SourceKind $sourceKind,
         public readonly string $relativePath,
-    ) {}
+    ) {
+    }
 
     public static function fromRelativePath(
         SourceKind $sourceKind,

@@ -11,7 +11,8 @@ final class PageRenderer
 {
     public function __construct(
         private readonly TemplateRenderer $templateRenderer
-    ) {}
+    ) {
+    }
 
     public function render(Page $page, array $context): string
     {

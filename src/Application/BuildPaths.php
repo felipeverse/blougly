@@ -9,7 +9,8 @@ final class BuildPaths
     private function __construct(
         public readonly string $sourceDir,
         public readonly string $outputDir
-    ) {}
+    ) {
+    }
 
     public static function create(string $sourceDir, string $outputDir): self
     {

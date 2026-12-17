@@ -12,7 +12,8 @@ final class LocalDataPublisher implements DataPublisher
     public function __construct(
         private readonly FileSystem $fs,
         private readonly BuildPaths $buildPaths,
-    ) {}
+    ) {
+    }
 
     public function publish(DataSet $dataSet): void
     {

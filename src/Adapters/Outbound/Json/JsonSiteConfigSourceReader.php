@@ -12,7 +12,8 @@ final class JsonSiteConfigSourceReader implements SiteConfigSourceReader
     public function __construct(
         private readonly FileSystem $fileSystem,
         private readonly JsonParser $jsonParser,
-    ) {}
+    ) {
+    }
 
     public function read(string $sourceDir): SiteConfig
     {
