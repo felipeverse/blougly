@@ -41,6 +41,7 @@
         "test": "vendor/bin/pest"
     },
     "require-dev": {
+        "laravel/pint": "^1",
         "pestphp/pest": "^4.7"
     },
     "bin": [
