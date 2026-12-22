@@ -4,10 +4,15 @@ namespace Blougly\Domain\ValueObjects;
 
 final class Metadata
 {
-    private function __construct(private array $metadata)
-    {
+    private function __construct(
+        /** @var array<string, mixed> $metadata */
+        private array $metadata
+    ) {
     }
 
+    /**
+     * @param  array<string, mixed> $metadata
+     */
     public static function fromArray(array $metadata): self
     {
         return new self($metadata);
@@ -28,6 +33,9 @@ final class Metadata
         return \array_key_exists($key, $this->metadata);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function all(): array
     {
         return $this->metadata;

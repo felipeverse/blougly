@@ -11,6 +11,9 @@ final class CommonMarkMarkdownConverter implements MarkdownConverter
 {
     private CommonMarkConverter $converter;
 
+    /**
+     * @param  array<string, mixed>|null $config
+     */
     public function __construct(?array $config = [])
     {
         $environment = new Environment(array_merge([

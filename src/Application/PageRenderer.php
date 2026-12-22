@@ -9,11 +9,13 @@ use Blougly\Ports\Outbound\TemplateRenderer;
 
 final class PageRenderer
 {
-    public function __construct(
-        private readonly TemplateRenderer $templateRenderer
-    ) {
+    public function __construct(private readonly TemplateRenderer $templateRenderer)
+    {
     }
 
+    /**
+     * @param  array<string, mixed> $context
+     */
     public function render(Page $page, array $context): string
     {
         $data = array_merge($context, $page->templateData());

@@ -7,7 +7,7 @@ use Traversable;
 final class DataCollection implements \Countable, \IteratorAggregate, \ArrayAccess
 {
     public function __construct(
-        /** @param array<string, DataSet> $entries */
+        /** @var array<string, DataSet> $entries */
         private readonly array $entries
     ) {
     }
@@ -42,16 +42,22 @@ final class DataCollection implements \Countable, \IteratorAggregate, \ArrayAcce
         throw new \BadMethodCallException('DataCollection is immutable');
     }
 
+    /**
+     * @return array<string, DataSet>
+     */
     public function all(): array
     {
         return $this->entries;
     }
 
+    /**
+     * @param  iterable<DataSet> $dataSets
+     */
     public static function fromDataSets(iterable $dataSets): self
     {
         $items = [];
 
-        /** @var array<DataSet> $dataSets */
+        /** @var iterable<DataSet> $dataSets */
         foreach ($dataSets as $dataSet) {
             $key = pathinfo(basename($dataSet->sourceLocation()->relativePath), PATHINFO_FILENAME);
             $items[$key] = $dataSet;

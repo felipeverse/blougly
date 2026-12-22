@@ -24,6 +24,9 @@ final class SitePage implements Page
         return $this->outputPath;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function templateData(): array
     {
         return [];

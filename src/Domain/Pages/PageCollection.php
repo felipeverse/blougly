@@ -11,7 +11,7 @@ use Traversable;
 final class PageCollection implements \Countable, \IteratorAggregate, \ArrayAccess
 {
     public function __construct(
-        /** @param Page[] $pages */
+        /** @var Page[] $pages */
         private readonly array $pages,
     ) {
     }
@@ -51,6 +51,9 @@ final class PageCollection implements \Countable, \IteratorAggregate, \ArrayAcce
         throw new \BadMethodCallException('PageCollection is immutable');
     }
 
+    /**
+     * @return Page[]
+     */
     public function all(): array
     {
         return $this->pages;

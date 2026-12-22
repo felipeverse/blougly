@@ -2,7 +2,6 @@
 
 namespace Blougly\Domain\Pages;
 
-use DateTimeImmutable;
 use Blougly\Domain\Contents\ParsedContent;
 use Blougly\Domain\Pages\Contracts\Draftable;
 use Blougly\Domain\Pages\Contracts\HasPublicationDate;
@@ -12,6 +11,7 @@ use Blougly\Domain\ValueObjects\Metadata;
 use Blougly\Domain\ValueObjects\OutputPath;
 use Blougly\Domain\ValueObjects\Slug;
 use Blougly\Domain\ValueObjects\SourceLocation;
+use DateTimeImmutable;
 
 final class ContentPage implements Page, HasPublicationDate, Draftable, Taggable
 {
@@ -172,6 +172,9 @@ final class ContentPage implements Page, HasPublicationDate, Draftable, Taggable
         return in_array($tag, $this->metadata->get('tags', []), true);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function templateData(): array
     {
         return array_merge(

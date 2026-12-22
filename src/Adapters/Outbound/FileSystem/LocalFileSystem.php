@@ -48,6 +48,7 @@ final class LocalFileSystem implements FileSystem
         );
 
         foreach ($items as $item) {
+            /** @var \SplFileInfo $item */
             if ($item->isDir()) {
                 rmdir($item->getRealPath());
             } else {
@@ -58,6 +59,9 @@ final class LocalFileSystem implements FileSystem
         rmdir($path);
     }
 
+    /**
+     * @return array<string>
+     */
     public function allFiles(string $directory): array
     {
         if (!is_dir($directory)) {
@@ -72,12 +76,13 @@ final class LocalFileSystem implements FileSystem
         $files = [];
 
         foreach ($items as $item) {
+            /** @var \SplFileInfo $item */
             if ($item->isFile()) {
                 $files[] = $item->getRealPath();
             }
         }
 
-        return array_values($files);
+        return $files;
     }
 
     public function exists(string $path): bool
