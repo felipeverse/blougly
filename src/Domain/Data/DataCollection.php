@@ -4,6 +4,10 @@ namespace Blougly\Domain\Data;
 
 use Traversable;
 
+/**
+ * @implements \ArrayAccess<string, DataSet>
+ * @implements \IteratorAggregate<string, DataSet>
+ */
 final class DataCollection implements \Countable, \IteratorAggregate, \ArrayAccess
 {
     public function __construct(
