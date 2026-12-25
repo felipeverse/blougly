@@ -35,7 +35,10 @@ final class BladeSitePageSourceReader implements SitePageSourceReader
             $relativePath = substr($filePath, strlen($prefix));
 
             $sourceLocation = SourceLocation::fromRelativePath(SourceKind::Site, $relativePath);
-            $outputPath = OutputPath::fromRelativePath(preg_replace('/\.blade.php$/', '.html', $relativePath));
+
+            /** @var string $htmlPath */
+            $htmlPath = preg_replace('/\.blade.php$/', '.html', $relativePath);
+            $outputPath = OutputPath::fromRelativePath($htmlPath);
 
             yield new SitePage($sourceLocation, $outputPath);
         }

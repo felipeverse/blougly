@@ -90,6 +90,7 @@ $buildPaths = BuildPaths::create(
 
 $container = Container::build($buildPaths);
 
+/** @var SiteBuilder $builder */
 $builder = $container->get(SiteBuilder::class);
 
 $command = new BuildCommand($builder);
