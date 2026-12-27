@@ -21,7 +21,16 @@ final class CommonMarkFrontMatterExtractor implements FrontMatterExtractor
     {
         $result = $this->parser->parse($raw);
 
-        $metadata = Metadata::fromArray($result->getFrontMatter() ?? []);
+        $frontMatter = $result->getFrontMatter() ?? [];
+
+        if (
+            !is_array($frontMatter)
+            || ($frontMatter !== [] && array_is_list($frontMatter))) {
+            throw new \RuntimeException('Front matter must be a map of key => value');
+        }
+
+        /** @var array<string, mixed> $frontMatter */
+        $metadata = Metadata::fromArray($frontMatter);
 
         $body = $result->getContent();
 
