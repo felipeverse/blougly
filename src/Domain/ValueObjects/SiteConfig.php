@@ -15,6 +15,9 @@ final class SiteConfig
      */
     public static function fromArray(array $values): self
     {
+        // Defense in depth: fromArray is public API, so callers may pass a
+        // list directly even though the docblock promises string keys.
+        // @phpstan-ignore function.impossibleType
         if ($values !== [] && array_is_list($values)) {
             throw new \InvalidArgumentException('Site config must be a map of key => value, not a list.');
         }

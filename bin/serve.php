@@ -1,8 +1,14 @@
 <?php
 
-$docRoot = rtrim($_SERVER['DOCUMENT_ROOT'], '/');
-$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$uri = rtrim($uri, '/') ?: '/index';
+/** @var string $documentRoot */
+$documentRoot = $_SERVER['DOCUMENT_ROOT'];
+
+/** @var string $requestUri */
+$requestUri = $_SERVER['REQUEST_URI'];
+
+$docRoot = rtrim($documentRoot, '/');
+$uri = parse_url($requestUri, PHP_URL_PATH);
+$uri = rtrim((string) $uri, '/') ?: '/index';
 
 $path = $docRoot . $uri;
 

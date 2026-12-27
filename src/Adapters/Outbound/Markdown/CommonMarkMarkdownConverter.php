@@ -12,9 +12,9 @@ final class CommonMarkMarkdownConverter implements MarkdownConverter
     private CommonMarkConverter $converter;
 
     /**
-     * @param  array<string, mixed>|null $config
+     * @param  array<string, mixed> $config
      */
-    public function __construct(?array $config = [])
+    public function __construct(array $config = [])
     {
         $environment = new Environment(array_merge([
             'html_input' => 'strip',
