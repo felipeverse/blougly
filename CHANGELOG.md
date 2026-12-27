@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/felipeverse/blougly/compare/v0.2.0...v0.2.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* validate external input at the domain boundaries ([#24](https://github.com/felipeverse/blougly/issues/24)) ([fd6dfd3](https://github.com/felipeverse/blougly/commit/fd6dfd35652d3819cbd44543766f48ddf276e9b0))
+
 ## [0.2.0](https://github.com/felipeverse/blougly/compare/v0.1.2...v0.2.0) (2026-12-14)
 
 
