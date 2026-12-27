@@ -10,6 +10,7 @@ final class DataSet
     public function __construct(
         private readonly SourceLocation $sourceLocation,
         private readonly OutputPath $outputPath,
+        /** @var array<int|string, mixed> $values */
         private readonly array $values,
     ) {
     }
@@ -19,6 +20,9 @@ final class DataSet
         return $this->values[$key] ?? $default;
     }
 
+    /**
+     * @return array<int|string, mixed>
+     */
     public function all(): array
     {
         return $this->values;

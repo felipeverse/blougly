@@ -64,6 +64,14 @@ it('rejects a non canonical explicit slug', function () {
     contentPage('blog/hello.md', ['slug' => 'Custom Slug']);
 })->throws(InvalidArgumentException::class, 'is invalid. Expected format');
 
+it('rejects a non string slug', function () {
+    contentPage('blog/hello.md', ['slug' => 123]);
+})->throws(InvalidArgumentException::class, "Invalid 'slug' in blog/hello.md");
+
+it('rejects a non string title', function () {
+    contentPage('blog/hello.md', ['title' => 123]);
+})->throws(InvalidArgumentException::class, "Invalid 'title' in blog/hello.md");
+
 it('accepts the unix timestamp format for published', function () {
     $page = contentPage('blog/hello.md', ['published' => '1714521600']);
 
@@ -130,6 +138,10 @@ it('matches tags strictly', function () {
 it('has no tags when the key is absent', function () {
     expect(contentPage('blog/hello.md')->hasTag('php'))->toBeFalse();
 });
+
+it('rejects a non array tags', function () {
+    contentPage('blog/hello.md', ['tags' => 'php'])->hasTag('php');
+})->throws(InvalidArgumentException::class, "Invalid 'tags' in blog/hello.md");
 
 it('exposes metadata merged with the html body for templates', function () {
     $page = contentPage('blog/hello.md', ['title' => 'Hello']);

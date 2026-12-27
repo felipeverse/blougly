@@ -2,7 +2,6 @@
 
 namespace Blougly\Domain\Pages;
 
-use DateTimeImmutable;
 use Blougly\Domain\Contents\ParsedContent;
 use Blougly\Domain\Pages\Contracts\Draftable;
 use Blougly\Domain\Pages\Contracts\HasPublicationDate;
@@ -12,6 +11,7 @@ use Blougly\Domain\ValueObjects\Metadata;
 use Blougly\Domain\ValueObjects\OutputPath;
 use Blougly\Domain\ValueObjects\Slug;
 use Blougly\Domain\ValueObjects\SourceLocation;
+use DateTimeImmutable;
 
 final class ContentPage implements Page, HasPublicationDate, Draftable, Taggable
 {
@@ -99,17 +99,41 @@ final class ContentPage implements Page, HasPublicationDate, Draftable, Taggable
             $pathParts[] = $publishedAt->format('Y');
         }
 
+        $slug = self::resolveSlug($sourceLocation, $metadata);
+        $pathParts[] = "{$slug}.html";
+
+        return OutputPath::fromRelativePath(implode('/', $pathParts));
+    }
+
+    private static function resolveSlug(
+        SourceLocation $sourceLocation,
+        Metadata $metadata
+    ): Slug {
+        $slug = $metadata->get('slug');
+
+        if ($slug) {
+            if (!is_string($slug)) {
+                throw new \InvalidArgumentException(
+                    "Invalid 'slug' in {$sourceLocation->relativePath}. Expected string."
+                );
+            }
+
+            return Slug::fromExplicit($slug);
+        }
+
         $suffix = pathinfo($sourceLocation->relativePath, PATHINFO_EXTENSION);
         $fallbackTitle = $metadata->get(
             'title',
             basename($sourceLocation->relativePath, ".{$suffix}")
         );
-        $slug = $metadata->get('slug')
-            ? Slug::fromExplicit($metadata->get('slug'))
-            : Slug::fromText($fallbackTitle);
-        $pathParts[] = "{$slug}.html";
 
-        return OutputPath::fromRelativePath(implode('/', $pathParts));
+        if (!is_string($fallbackTitle)) {
+            throw new \InvalidArgumentException(
+                "Invalid 'title' in {$sourceLocation->relativePath}. Expected string."
+            );
+        }
+
+        return Slug::fromText($fallbackTitle);
     }
 
     private static function slugifyPath(string $path): string
@@ -169,9 +193,20 @@ final class ContentPage implements Page, HasPublicationDate, Draftable, Taggable
 
     public function hasTag(string $tag): bool
     {
-        return in_array($tag, $this->metadata->get('tags', []), true);
+        $tags = $this->metadata->get('tags', []);
+
+        if (!is_array($tags)) {
+            throw new \InvalidArgumentException(
+                "Invalid 'tags' in {$this->sourceLocation->relativePath}. Expected array."
+            );
+        }
+
+        return in_array($tag, $tags, true);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function templateData(): array
     {
         return array_merge(

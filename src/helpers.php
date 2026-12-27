@@ -1,6 +1,6 @@
 <?php
 
-function dd(...$data)
+function dd(mixed ...$data): never
 {
     var_dump($data);
     die();

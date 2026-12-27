@@ -8,10 +8,14 @@ use Blougly\Domain\Pages\Contracts\Page;
 use Blougly\Domain\Pages\Contracts\Taggable;
 use Traversable;
 
+/**
+ * @implements \ArrayAccess<int, Page>
+ * @implements \IteratorAggregate<int, Page>
+ */
 final class PageCollection implements \Countable, \IteratorAggregate, \ArrayAccess
 {
     public function __construct(
-        /** @param Page[] $pages */
+        /** @var Page[] $pages */
         private readonly array $pages,
     ) {
     }
@@ -51,6 +55,9 @@ final class PageCollection implements \Countable, \IteratorAggregate, \ArrayAcce
         throw new \BadMethodCallException('PageCollection is immutable');
     }
 
+    /**
+     * @return Page[]
+     */
     public function all(): array
     {
         return $this->pages;
@@ -63,17 +70,19 @@ final class PageCollection implements \Countable, \IteratorAggregate, \ArrayAcce
 
     public function latest(int $count = 5): self
     {
-        $withDates = array_filter(
-            $this->pages,
-            fn (Page $item) => $item instanceof HasPublicationDate && $item->publishedAt() !== null
-        );
-
-        $withoutDrafts = (new self(array_values($withDates)))->withoutDrafts()->all();
+        $dated = [];
+        foreach ($this->pages as $page) {
+            if ($page instanceof HasPublicationDate && $page->publishedAt() !== null) {
+                $dated[] = $page;
+            }
+        }
 
         usort(
-            $withoutDrafts,
+            $dated,
             fn ($a, $b) => $b->publishedAt() <=> $a->publishedAt()
         );
+
+        $withoutDrafts = (new self($dated))->withoutDrafts()->all();
 
         return new self(array_slice($withoutDrafts, 0, $count));
     }

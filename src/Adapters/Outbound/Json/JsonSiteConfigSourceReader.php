@@ -24,11 +24,12 @@ final class JsonSiteConfigSourceReader implements SiteConfigSourceReader
         }
 
         try {
-            return SiteConfig::fromArray(
-                $this->jsonParser->parse(
-                    $this->fileSystem->read($configPath)
-                )
+            $config = $this->jsonParser->parse(
+                $this->fileSystem->read($configPath)
             );
+
+            /** @var array<string, mixed> $config */
+            return SiteConfig::fromArray($config);
         } catch (\InvalidArgumentException | \JsonException $e) {
             throw new \RuntimeException("Invalid config file in {$configPath}", 0, $e);
         }

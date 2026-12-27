@@ -26,16 +26,18 @@ final class BladeViewRenderer implements TemplateRenderer
 
     public function renderSitePage(SitePage $sitePage, array $context): string
     {
+        /** @var string $name */
         $name = preg_replace(
             '/\.blade.php$/',
             '',
             $sitePage->sourceLocation()->relativePath
         );
 
-        $name = str_replace('/', '.', $name);
+        /** @var string $viewName */
+        $viewName = str_replace('/', '.', $name);
 
         return $this->blade->render(
-            self::SITE_NAMESPACE . "::{$name}",
+            self::SITE_NAMESPACE . "::{$viewName}",
             $context
         );
     }
