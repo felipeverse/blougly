@@ -18,7 +18,7 @@ final class PageRenderer
      */
     public function render(Page $page, array $context): string
     {
-        $data = array_merge($context, $page->templateData());
+        $data = array_merge($context, $page->templateData(), ['page' => $page]);
 
         return match (true) {
             $page instanceof SitePage => $this->templateRenderer->renderSitePage($page, $data),
